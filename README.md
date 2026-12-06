@@ -4,6 +4,8 @@ Optional voice helper for the WoW Forever addon **[Talk that Talk – Learn lang
 Say the Korean word into your microphone and the app types it for you. The addon
 also works without the app – then you simply type the words yourself.
 
+**Languages:** Korean (available) · more languages planned.
+
 **[⬇ Download the latest version](../../releases/latest)** (`TalkThatTalk-Setup.exe`, Windows 10/11)
 
 🇩🇪 Deutsche Anleitung: [LIESMICH.md](LIESMICH.md)
