@@ -1,6 +1,6 @@
 # Talk that Talk – Companion App
 
-Optional voice helper for the WoW Forever addon **Talk that Talk – Learn languages**.
+Optional voice helper for the WoW Forever addon **[Talk that Talk – Learn languages](https://www.curseforge.com/wow/addons/talk-that-talk-learn-languages)**.
 Say the Korean word into your microphone and the app types it for you. The addon
 also works without the app – then you simply type the words yourself.
 
@@ -23,7 +23,7 @@ You always paste (**Ctrl+V**) and send (**Enter**) yourself, so every key press 
 
 ## Installation
 
-Requirement: the addon **Talk that Talk** is installed via **CurseForge**.
+Requirement: the addon **Talk that Talk** is installed via **[CurseForge](https://www.curseforge.com/wow/addons/talk-that-talk-learn-languages)**.
 
 1. Download **TalkThatTalk-Setup.exe** from [Releases](../../releases/latest).
 2. Run it. No administrator rights needed. It installs to

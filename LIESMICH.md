@@ -25,7 +25,7 @@ So bleibt jeder Tastendruck in WoW deiner – genau wie es Blizzard verlangt.
 
 ## Installation
 
-Voraussetzung: Das Addon **Talk that Talk** ist über **CurseForge** installiert.
+Voraussetzung: Das Addon **Talk that Talk** ist über **[CurseForge](https://www.curseforge.com/wow/addons/talk-that-talk-learn-languages)** installiert.
 
 1. Auf GitHub unter **Releases** die Datei **TalkThatTalk-Setup.exe** herunterladen.
 2. Doppelklicken und dem Setup folgen. Vorgeschlagener Ordner:
