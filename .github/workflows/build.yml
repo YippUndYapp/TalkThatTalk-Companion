@@ -1,0 +1,80 @@
+# Baut die Windows-Version der Sprach-App automatisch.
+#
+# Wann?
+#   * von Hand: GitHub -> Reiter "Actions" -> "Sprach-App bauen" -> "Run workflow"
+#   * automatisch, wenn auf GitHub ein Release veröffentlicht wird –
+#     dann wird die Setup-Datei direkt an das Release angehängt.
+name: Sprach-App bauen
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+env:
+  PYTHONIOENCODING: utf-8   # Tests geben koreanische Zeichen aus
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - name: Quellcode holen
+        uses: actions/checkout@v7
+
+      - name: Python 3.12 einrichten
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Bausteine installieren
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt "pyinstaller>=6.10"
+
+      - name: Logik-Tests
+        run: |
+          python tests/test_logic.py
+          python tests/test_tts_mock.py
+
+      - name: GitHub-Projekt für den Update-Hinweis eintragen
+        shell: pwsh
+        run: Set-Content -Encoding utf8 ttt_app\build_info.py "GITHUB_REPO = '${{ github.repository }}'"
+
+      - name: .exe bauen (Ordner-Version)
+        run: pyinstaller --noconfirm ttt_companion.spec
+
+      - name: Selbsttest der fertigen .exe (inkl. kleinem Whisper-Modell)
+        shell: pwsh
+        run: |
+          $url = python -c "from ttt_app import models; print(models.BASE_URL % 'base')"
+          Invoke-WebRequest -Uri $url -OutFile ggml-base.bin
+          $exe = "dist\TalkThatTalk-Companion\TalkThatTalk-Companion.exe"
+          $p = Start-Process -FilePath $exe -ArgumentList "--selftest","selftest.txt","--model","ggml-base.bin" -Wait -PassThru
+          Get-Content selftest.txt
+          if ($p.ExitCode -ne 0) { throw "Selbsttest fehlgeschlagen" }
+
+      - name: Setup-Datei bauen (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          $version = python -c "from ttt_app import APP_VERSION; print(APP_VERSION)"
+          & $iscc "/DAppVersion=$version" installer\TalkThatTalk.iss
+          if ($LASTEXITCODE -ne 0) { throw "Setup-Bau fehlgeschlagen" }
+
+      - name: Als Download bereitstellen (Actions -> Artifacts)
+        uses: actions/upload-artifact@v7
+        with:
+          name: TalkThatTalk-Setup
+          path: dist/TalkThatTalk-Setup.exe
+
+      - name: An das Release anhängen (nur bei veröffentlichtem Release)
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/TalkThatTalk-Setup.exe --clobber --repo "${{ github.repository }}"

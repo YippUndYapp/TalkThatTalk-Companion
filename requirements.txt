@@ -1,0 +1,15 @@
+# Bausteine der Sprach-App (werden beim Bau auf GitHub automatisch installiert)
+numpy>=1.26
+sounddevice>=0.4.6
+pywhispercpp==1.5.1
+# Symbol im Infobereich (Fenster per X dorthin minimieren)
+pystray==0.19.5
+Pillow>=10.0
+# Moderner Windows-11-Look (Sun Valley)
+sv-ttk==2.6.1
+# Vorlesen mit der Windows-Stimme Heami (OneCore) – feste, getestete Versionen
+winrt-runtime==3.2.1; sys_platform == "win32"
+winrt-Windows.Foundation==3.2.1; sys_platform == "win32"
+winrt-Windows.Foundation.Collections==3.2.1; sys_platform == "win32"
+winrt-Windows.Media.SpeechSynthesis==3.2.1; sys_platform == "win32"
+winrt-Windows.Storage.Streams==3.2.1; sys_platform == "win32"

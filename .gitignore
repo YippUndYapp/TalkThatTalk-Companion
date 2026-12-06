@@ -1,0 +1,10 @@
+# Lokale Testumgebung (wird von Sprach-App_Test_starten.bat angelegt)
+_testumgebung/
+__pycache__/
+build/
+dist/
+ttt_app/build_info.py
+# Testergebnisse und heruntergeladene Modelle
+selftest.txt
+*.bin
+*.log
