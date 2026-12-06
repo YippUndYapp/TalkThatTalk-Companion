@@ -1,17 +1,17 @@
 # Datei-Infos der .exe (Rechtsklick -> Eigenschaften -> Details).
 # Saubere Angaben helfen auch gegen Fehlalarme von Virenscannern.
 VSVersionInfo(
-  ffi=FixedFileInfo(filevers=(0, 2, 8, 0), prodvers=(0, 2, 8, 0), mask=0x3f, flags=0x0,
+  ffi=FixedFileInfo(filevers=(1, 0, 0, 0), prodvers=(1, 0, 0, 0), mask=0x3f, flags=0x0,
                     OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),
   kids=[
     StringFileInfo([StringTable('040704B0', [
       StringStruct('CompanyName', 'Yipp und Yapp'),
       StringStruct('FileDescription', 'Talk that Talk Companion (learn Korean in WoW Forever)'),
-      StringStruct('FileVersion', '0.2.8'),
+      StringStruct('FileVersion', '1.0.0'),
       StringStruct('InternalName', 'TalkThatTalk-Companion'),
       StringStruct('OriginalFilename', 'TalkThatTalk-Companion.exe'),
       StringStruct('ProductName', 'Talk that Talk'),
-      StringStruct('ProductVersion', '0.2.8'),
+      StringStruct('ProductVersion', '1.0.0'),
       StringStruct('LegalCopyright', 'Yipp und Yapp')])]),
     VarFileInfo([VarStruct('Translation', [0x0407, 1200])])
   ]

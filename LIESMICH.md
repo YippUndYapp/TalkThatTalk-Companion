@@ -5,7 +5,7 @@ Die Sprach-App ist ein **freiwilliger Helfer** für das WoW-Forever-Addon
 Mikrofon, die App schreibt es für dich auf. Das Addon funktioniert auch ohne
 App – dann tippst du die Wörter selbst.
 
-Version 0.2.8 · von Yipp und Yapp
+Version 1.0.0 · von Yipp und Yapp
 
 ---
 

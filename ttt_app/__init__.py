@@ -11,7 +11,7 @@ SICHERHEITS-RAHMEN (strikt eingehalten, siehe LIESMICH.md):
 from .i18n import T  # noqa: E402  (Sprache der App, siehe i18n.py)
 
 APP_NAME = T("Talk that Talk – Sprach-App")
-APP_VERSION = "0.2.8"
+APP_VERSION = "1.0.0"
 APP_AUTHOR = "Yipp und Yapp"
 
 # Unsichtbares Zeichen (Zero Width Space, U+200B). Das Addon erkennt daran,
